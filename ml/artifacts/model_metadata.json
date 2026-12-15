@@ -1,0 +1,51 @@
+{
+  "categorical_features": [
+    "vucut_bolgesi",
+    "his_turu",
+    "gun_zamani",
+    "ortam"
+  ],
+  "categories": {
+    "vucut_bolgesi": [
+      "bacaklar",
+      "bas",
+      "bogaz",
+      "eller",
+      "gogus",
+      "karin",
+      "omuzlar"
+    ],
+    "his_turu": [
+      "agirlik",
+      "agri",
+      "karincalanma",
+      "kelebeklenme",
+      "sicaklik",
+      "sikisma",
+      "terleme",
+      "titreme"
+    ],
+    "gun_zamani": [
+      "aksam",
+      "gece",
+      "okul_saati",
+      "sabah"
+    ],
+    "ortam": [
+      "ev",
+      "okul",
+      "oyun_alani",
+      "uyku_oncesi"
+    ]
+  },
+  "numeric_feature": "siddet",
+  "siddet_mean": 3.265714168548584,
+  "siddet_std": 1.1542327404022217,
+  "classes": [
+    "Heyecan",
+    "Kaygı",
+    "Yalnızlık",
+    "Öfke",
+    "Üzüntü"
+  ]
+}

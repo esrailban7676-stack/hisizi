@@ -1,0 +1,28 @@
+---
+description: Hisİzi Mobil Uygulama Geliştirme, Güvenlik ve Pedagojik Kurallar
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Hisİzi Proje Kuralları
+
+## 1. İletişim ve İşleyiş Kuralı
+- Kullanıcı ile her zaman Türkçe iletişim kur.
+- Her fazı tamamlamadan önce kullanıcıdan onay al; tüm fazları tek seferde kontrolsüzce yazma.
+- Her faz bitiminde `git status`, `git add`, `git commit` ve `git push` adımlarını hatırlat/uygula.
+
+## 2. Güvenlik ve Çocuk Gizliliği (KVKK)
+- Çocukların gerçek ad-soyad, okul adı, fotoğraf veya konum verilerini ASLA isteme ve veritabanında saklama; yalnızca takma ad (nickname) ve yaş aralığı kullan.
+- Hiçbir API anahtarını, veritabanı şifresini veya JWT gizli anahtarını kod içine gömme; daima `.env` dosyasından oku.
+- Tüm MySQL sorgularında parametreli sorgular (`%s`) kullan; string birleştirme ile SQL sorgusu oluşturma.
+- Veli PIN kodlarını `bcrypt` ile hashle; düz metin olarak kaydetme veya loglama.
+- Kullanıcıdan gelen tüm metin ve seçim girdilerini Pydantic modelleriyle sıkı biçimde doğrula.
+
+## 3. Pedagojik Sınırlar (7–10 Yaş)
+- Uygulama tıbbi veya psikiyatrik teşhis KOYMAZ; çıktılarda hastalık adı veya ilaç önerisi kesinlikle yer alamaz.
+- Çocuğa gösterilen tüm metinler 7–10 yaş ilkokul seviyesinde, yargılayıcı olmayan, sıcak ve kısa cümlelerden oluşmalıdır.
+- Her duygu tercümesinin sonunda 30–60 saniyelik basit bir bedensel rahatlama önerisi (ör. "4 saniye nefes al, balon gibi şişir") sun.
+
+## 4. Mobil-Öncelikli Tasarım ve Performans
+- Arayüz önce mobil ekranlar (`360px - 430px`) için tasarlanmalı, dokunma hedefleri (butonlar ve avatar bölgeleri) en az `48x48px` boyutunda olmalıdır.
+- Gereksiz ağır kütüphaneler yerine hafif SVG bileşenleri ve Tailwind CSS kullan.

@@ -1,0 +1,109 @@
+{
+  "model_name": "HisIzi_YSA_MLP",
+  "framework": "NumPy 2.4.6 MLP (Dense 128-64-32 + Dropout + Adam)",
+  "split_sizes": {
+    "train": 1400,
+    "validation": 300,
+    "test": 300,
+    "total": 2000
+  },
+  "classes": [
+    "Heyecan",
+    "Kaygı",
+    "Yalnızlık",
+    "Öfke",
+    "Üzüntü"
+  ],
+  "epochs_trained": 22,
+  "test_metrics": {
+    "accuracy": 0.8267,
+    "precision_macro": 0.8308,
+    "recall_macro": 0.8267,
+    "f1_macro": 0.8257,
+    "precision_weighted": 0.8308,
+    "recall_weighted": 0.8267,
+    "f1_weighted": 0.8257
+  },
+  "per_class_report": {
+    "Heyecan": {
+      "precision": 0.9123,
+      "recall": 0.8667,
+      "f1-score": 0.8889,
+      "support": 60
+    },
+    "Kaygı": {
+      "precision": 0.7571,
+      "recall": 0.8833,
+      "f1-score": 0.8154,
+      "support": 60
+    },
+    "Yalnızlık": {
+      "precision": 0.8367,
+      "recall": 0.6833,
+      "f1-score": 0.7523,
+      "support": 60
+    },
+    "Öfke": {
+      "precision": 0.803,
+      "recall": 0.8833,
+      "f1-score": 0.8413,
+      "support": 60
+    },
+    "Üzüntü": {
+      "precision": 0.8448,
+      "recall": 0.8167,
+      "f1-score": 0.8305,
+      "support": 60
+    },
+    "accuracy": 0.8267,
+    "macro avg": {
+      "precision": 0.8308,
+      "recall": 0.8267,
+      "f1-score": 0.8257,
+      "support": 300
+    },
+    "weighted avg": {
+      "precision": 0.8308,
+      "recall": 0.8267,
+      "f1-score": 0.8257,
+      "support": 300
+    }
+  },
+  "confusion_matrix": [
+    [
+      52,
+      5,
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      53,
+      3,
+      2,
+      0
+    ],
+    [
+      3,
+      6,
+      41,
+      3,
+      7
+    ],
+    [
+      0,
+      5,
+      0,
+      53,
+      2
+    ],
+    [
+      0,
+      1,
+      4,
+      6,
+      49
+    ]
+  ]
+}

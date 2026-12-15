@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "Hisİzi — Duygu Boyama Atölyesi",
+  "short_name": "Hisİzi",
+  "description": "Çocukların karakter üzerine boyayarak duygularını keşfettiği güvenli ve sıcak mobil uygulama.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFDF7",
+  "theme_color": "#6366F1",
+  "lang": "tr",
+  "categories": ["education", "kids", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

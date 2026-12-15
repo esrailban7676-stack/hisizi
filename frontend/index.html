@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6366F1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hisİzi" />
+  <meta name="description" content="Hisİzi — Çocukların karakter üzerine boyayarak duygularını keşfettiği güvenli duygu tercümanı." />
+  <title>Hisİzi — Duygunu Boya, Hikâyeni Keşfet</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Başlık -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <rect width="40" height="40" rx="12" fill="#EEF2FF"/>
+            <path d="M20 31 C11 24, 8 18, 10 13 C12 8.5, 17.5 8.5, 20 13 C22.5 8.5, 28 8.5, 30 13 C32 18, 29 24, 20 31 Z" fill="url(#hisiziGrad)"/>
+            <defs>
+              <linearGradient id="hisiziGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F97316"/>
+                <stop offset="50%" stop-color="#EC4899"/>
+                <stop offset="100%" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Hisİzi</h1>
+          <p class="brand-sub">Duygunu boya, hikâyeni keşfet</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="install-app-btn" class="pill-btn install-pill" title="Telefonuna uygulama olarak kur">
+          <span class="btn-emoji" aria-hidden="true">📲</span>
+          <span>İndir</span>
+        </button>
+        <button type="button" id="toggle-guides-btn" class="pill-btn" aria-pressed="false" title="Beden bölgelerini göster veya gizle">
+          <span class="btn-emoji" aria-hidden="true">🗺️</span>
+          <span>Bölgeler</span>
+        </button>
+        <button type="button" id="open-journal-btn" class="pill-btn" title="Kaydedilen duygu boyamalarını aç">
+          <span class="btn-emoji" aria-hidden="true">📖</span>
+          <span>Günlüğüm</span>
+          <span id="journal-count" class="count-badge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ana Çalışma Alanı -->
+    <main class="studio-grid">
+      <!-- Sol / Üst: Karakter Boyama Sahnesi -->
+      <section class="stage-card" aria-label="Karakter boyama alanı">
+        <div class="stage-header">
+          <div class="avatar-switcher" role="group" aria-label="Karakter görünümü seç">
+            <button type="button" class="style-chip active" data-style="bulut">Kâküllü</button>
+            <button type="button" class="style-chip" data-style="kivircik">Kıvırcık</button>
+            <button type="button" class="style-chip" data-style="yildiz">Yıldız Bere</button>
+          </div>
+          <div id="live-status" class="live-status" aria-live="polite">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">İstediğin yeri karala!</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="canvas-stage">
+          <!-- Katman 1: Beyaz kağıt karakter tabanı -->
+          <div id="char-base-layer" class="stage-layer stage-layer-base"></div>
+          <!-- Katman 2: Serbest boyama tuvali -->
+          <canvas id="paint-canvas" width="360" height="500" class="stage-layer paint-canvas" aria-label="Karakter üzerine çizim yapma tuvali"></canvas>
+          <!-- Katman 3: Çizgiler, yüz ifadesi, saç ve rehber (tıklamaları tuvale geçirir) -->
+          <div id="char-outline-layer" class="stage-layer stage-layer-overlay"></div>
+        </div>
+
+        <!-- Hızlı Araç Çubuğu -->
+        <div class="tools-row" role="toolbar" aria-label="Boyama araçları">
+          <div class="brush-sizes" role="group" aria-label="Kalem kalınlığı">
+            <button type="button" class="tool-btn size-btn" data-size="16" title="İnce kalem" aria-label="İnce kalem">
+              <span class="dot dot-sm"></span>
+            </button>
+            <button type="button" class="tool-btn size-btn active" data-size="26" title="Orta kalem" aria-label="Orta kalem">
+              <span class="dot dot-md"></span>
+            </button>
+            <button type="button" class="tool-btn size-btn" data-size="40" title="Kalın kalem" aria-label="Kalın kalem">
+              <span class="dot dot-lg"></span>
+            </button>
+          </div>
+
+          <div class="tool-actions">
+            <button type="button" id="pen-btn" class="tool-btn pen-btn" aria-pressed="true" title="Boya kalemi">
+              <span aria-hidden="true">🖍️</span>
+              <span class="tool-label">Kalem</span>
+            </button>
+            <button type="button" id="eraser-btn" class="tool-btn" aria-pressed="false" title="Silgi">
+              <span aria-hidden="true">🧽</span>
+              <span class="tool-label">Silgi</span>
+            </button>
+            <button type="button" id="undo-btn" class="tool-btn" disabled title="Son çizimi geri al">
+              <span aria-hidden="true">↩️</span>
+              <span class="tool-label">Geri Al</span>
+            </button>
+            <button type="button" id="clear-btn" class="tool-btn danger-soft" title="Tüm boyamayı temizle">
+              <span aria-hidden="true">🗑️</span>
+              <span class="tool-label">Temizle</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sağ / Alt: Boya Kutusu ve Duygu Tercümanı -->
+      <section class="side-column">
+        <!-- Boya Kalemi Kutusu -->
+        <div class="panel-card palette-card">
+          <div class="panel-heading">
+            <h2>🎨 Boya Kalemlerin</h2>
+            <span id="selected-color-name" class="selected-color-pill">Ateş Kırmızısı</span>
+          </div>
+          <div id="color-palette" class="color-grid" role="radiogroup" aria-label="Boya rengi seç"></div>
+
+          <button type="button" id="analyze-btn" class="discover-btn" disabled>
+            <span class="sparkle" aria-hidden="true">✨</span>
+            <span>Duygumu Keşfet</span>
+          </button>
+          <p id="analyze-hint" class="micro-hint">Karakterin üzerinde istediğin bölgeyi istediğin renkle karala.</p>
+        </div>
+
+        <!-- Başlangıç Rehber Kartı (Analiz öncesi görünür) -->
+        <div id="welcome-card" class="panel-card welcome-card">
+          <h2>Nasıl Oynanır?</h2>
+          <ol class="how-to-list">
+            <li>
+              <span class="step-num">1</span>
+              <span>İçinden geçen <strong>rengi</strong> (ya da birkaç rengi!) seç.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span>Karakterin <strong>başını, kalbini, karnını, ellerini</strong>… neresini istersen özgürce karala!</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span><strong>“Duygumu Keşfet”</strong> butonuna bas; sana özel sıcak sözü ve mini oyunu gör.</span>
+            </li>
+          </ol>
+          <p class="safety-note">
+            💛 Doğru ya da yanlış renk yoktur. Tüm duygular değerlidir!
+          </p>
+        </div>
+
+        <!-- Duygu Sonuç Kartı (Analiz sonrası açılır) -->
+        <article id="result-card" class="panel-card result-card" hidden aria-live="polite">
+          <div class="result-hero" id="result-hero">
+            <div class="weather-badge" id="result-weather" aria-hidden="true"></div>
+            <div class="result-titles">
+              <span class="emotion-tag" id="result-tag"></span>
+              <h2 id="result-title"></h2>
+              <p class="result-metaphor" id="result-metaphor"></p>
+            </div>
+          </div>
+
+          <!-- Günün Güzel Sözü -->
+          <blockquote class="quote-ribbon" id="result-quote-box">
+            <div class="quote-top">
+              <span class="quote-label">✨ Sana Özel Güzel Söz</span>
+              <button type="button" id="speak-btn" class="speak-btn" title="Sözü sesli dinle">
+                🔊 Dinle
+              </button>
+            </div>
+            <p id="result-quote" class="quote-text"></p>
+          </blockquote>
+
+          <!-- Empatik Duygu Tercümesi -->
+          <div class="empathy-box">
+            <p id="result-message" class="empathy-text"></p>
+            <p id="result-intensity" class="intensity-note"></p>
+          </div>
+
+          <!-- Bedeninin Fısıldadıkları (Bölge + Renk Özeti) -->
+          <div class="region-breakdown">
+            <h3>🌈 Bedeninin Fısıldadıkları</h3>
+            <ul id="region-notes-list" class="region-notes-list"></ul>
+          </div>
+
+          <!-- Etkileşimli Rahatlama / Oyun Mini-Görevi -->
+          <div class="activity-box" id="activity-box">
+            <div class="activity-header">
+              <div>
+                <span class="activity-kicker">🫧 1 Dakikalık Mini Oyun</span>
+                <h3 id="activity-title"></h3>
+              </div>
+              <button type="button" id="activity-toggle-btn" class="activity-start-btn">Başla ▶</button>
+            </div>
+            <p id="activity-summary" class="activity-summary"></p>
+
+            <div class="breathing-stage" id="breathing-stage" hidden>
+              <div class="breathing-orb" id="breathing-orb">
+                <span id="breathing-countdown">4</span>
+              </div>
+              <p id="breathing-cue" class="breathing-cue"></p>
+            </div>
+          </div>
+
+          <!-- Aksiyonlar -->
+          <div class="result-actions">
+            <button type="button" id="save-journal-btn" class="secondary-btn">
+              💾 Günlüğüme Kaydet
+            </button>
+            <button type="button" id="new-drawing-btn" class="ghost-btn">
+              🎨 Yeni Boyama Yap
+            </button>
+          </div>
+
+          <!-- Veli / Öğretmen Notu -->
+          <details class="adult-tip-box">
+            <summary>👩‍🏫 Veli &amp; Öğretmen İçin Sohbet İpucu</summary>
+            <p id="adult-tip-text"></p>
+            <p class="disclaimer-text">
+              Not: Hisİzi, çocukların duygusal farkındalığını destekleyen eğitsel bir araçtır; tıbbi veya psikolojik teşhis yerine geçmez.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- His Günlüğü Modalı (Yerel Tarayıcı Kaydı - Kişisel Veri İçermez) -->
+  <div id="journal-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="journal-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="journal-modal-title">📖 His Günlüğüm</h2>
+          <p class="modal-sub">Sadece bu cihazda saklanan renkli duygu izlerin</p>
+        </div>
+        <button type="button" id="close-journal-btn" class="icon-close-btn" aria-label="Günlüğü kapat">✕</button>
+      </div>
+      <div id="journal-list" class="journal-list"></div>
+      <div class="modal-footer">
+        <button type="button" id="clear-journal-btn" class="text-danger-btn" hidden>Günlüğü Temizle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telefona Kurulum Rehberi Modalı -->
+  <div id="install-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="install-modal-title">📲 Telefona Uygulama Olarak Kur</h2>
+          <p class="modal-sub">Uygulama mağazasına gerek olmadan tam ekran ve internetsiz çalışır</p>
+        </div>
+        <button type="button" id="close-install-btn" class="icon-close-btn" aria-label="Pencereyi kapat">✕</button>
+      </div>
+      <div class="install-steps-body">
+        <div class="install-platform-card">
+          <h3>🤖 Android (Chrome)</h3>
+          <ol>
+            <li>Sağ üstteki <strong>üç nokta (⋮)</strong> menüsüne dokun.</li>
+            <li><strong>“Uygulamayı yükle”</strong> veya <strong>“Ana ekrana ekle”</strong> seçeneğine bas.</li>
+          </ol>
+        </div>
+        <div class="install-platform-card">
+          <h3>🍎 iPhone / iPad (Safari)</h3>
+          <ol>
+            <li>Alt çubuktaki <strong>Paylaş (⬆️)</strong> simgesine dokun.</li>
+            <li>Aşağı kaydırıp <strong>“Ana Ekrana Ekle”</strong> seçeneğine bas ve <strong>Ekle</strong> de.</li>
+          </ol>
+        </div>
+        <p class="install-note">
+          💡 Not: Telefonunda tam kurulumun görünmesi için uygulamanın bir web adresinde (HTTPS — örn. Netlify veya GitHub Pages) açık olması gerekir.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/character.js"></script>
+  <script defer src="js/emotionEngine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Render Blueprint — Hisİzi FastAPI + YSA Backend Canlı Yayın Yapılandırması
+services:
+  - type: web
+    name: hisizi-api
+    runtime: python
+    plan: free
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r backend/requirements.txt
+      python ml/generate_dataset.py
+      python ml/train_model.py
+    startCommand: uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: hisizi_db
+      - key: DB_USE_SSL
+        value: "true"
+      - key: DB_FALLBACK_IN_MEMORY
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
