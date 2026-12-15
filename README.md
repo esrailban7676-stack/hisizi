@@ -128,9 +128,9 @@ python -m http.server 5173 --directory frontend
 
 | Bileşen | Platform | Bağlantı |
 |---|---|---|
-| **Mobil Web / PWA Uygulaması** | Vercel / Netlify | *(Faz 4 yayın sonrası eklenecek)* |
-| **Backend API & Swagger (`/docs`)** | Render / Hugging Face Spaces | *(Faz 4 yayın sonrası eklenecek)* |
-| **Sistem Sağlık Kontrolü (`/api/health`)** | Render / Hugging Face Spaces | *(Faz 4 yayın sonrası eklenecek)* |
+| **Mobil Web / PWA Uygulaması** | Vercel | https://hisizi-frontend.vercel.app |
+| **Backend API & Swagger (`/docs`)** | Render | https://hisizi-api.onrender.com/docs |
+| **Sistem Sağlık Kontrolü (`/api/health`)** | Render | https://hisizi-api.onrender.com/api/health |
 
 ---
 

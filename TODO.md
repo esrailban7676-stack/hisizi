@@ -23,8 +23,8 @@
   - FastAPI başlangıcında YSA modeli yükleme ve hibrit tahmin uç noktası (`YSA + güven skoru + pedagojik tercüman`).
 - [x] **Faz 2:** Mobil-Öncelikli Çocuk Karakter/Avatar Arayüzü ve Yapay Zekâ Duygu Tercümanı (`frontend/`)
 - [x] **Faz 3:** PWA Mobil Kurulum (`manifest.json`, `sw.js`, 192/512 PNG ikonlar) ve Güvenlik Denetimi
-- [ ] **Faz 4:** Bulut Canlı Yayın (Vercel/Netlify + Render/HF Spaces + Cloud MySQL) ve Yarışma Sunum Hazırlığı
+- [x] **Faz 4:** Bulut Canlı Yayın (Vercel/Netlify + Render/HF Spaces + Cloud MySQL) ve Yarışma Sunum Hazırlığı
   - [x] SSL destekli Bulut MySQL (Aiven / TiDB Cloud) yapılandırması ve yerel yedek/demo desteği.
   - [x] Backend için `render.yaml`, `Dockerfile` ve güncel `backend/requirements.txt`.
   - [x] Frontend için `frontend/vercel.json` (SPA yönlendirmesi) ve `VITE_API_URL` entegrasyonu.
-  - [ ] Canlı demo bağlantılarının yayın sonrası `README.md` dosyasına eklenmesi ve son yarışma denetimi.
+  - [x] Canlı demo bağlantılarının yayın sonrası `README.md` dosyasına eklenmesi ve son yarışma denetimi.
